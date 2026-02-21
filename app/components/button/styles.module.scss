@@ -1,0 +1,36 @@
+@use '../../mixins.scss' as m;
+
+.btn {
+    background: none;
+    color: var(--color-white);
+    cursor: pointer;
+    transition: background-color 0.3s ease 0.5s;
+    padding: 12px 20px;
+    border-radius: 90px;
+    background: linear-gradient(var(--bg-color, #000), var(--bg-color, #000)) padding-box, var(--gradient) border-box;
+    border: 1px solid transparent;
+    @include m.p;
+    font-weight: 500;
+    font-family: "Inter", sans-serif;
+    
+    &:hover {
+        background: var(--gradient);
+        color: var(--color-white);
+        transition: .6s;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.btnDark {
+    @extend .btn;
+    color: var(--color-black);
+
+    &:hover {
+        background: var(--gradient);
+        color: var(--color-black);
+    }
+}

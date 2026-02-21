@@ -1,0 +1,60 @@
+@use '../../mixins.scss' as m;
+
+.card {
+    &:hover {
+        .card__title {
+            color: transparent;
+            transition: .6s;
+            background: var(--gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+        .card__image {
+            border-radius: 10px;
+            transition: .6s;
+        }
+    }
+
+    &__image {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        object-fit: cover;
+    }
+
+    &__title {
+        text-transform: uppercase;
+        @include m.h3;
+
+    }
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        row-gap: 20px;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        row-gap: 10px;
+    }
+
+    &__info {
+        @include m.p;
+        color: rgb(255, 255, 255, .5);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__data {
+        font-size: 12px;
+        line-height: 130%;
+    }
+}
+
+
+

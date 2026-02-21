@@ -1,0 +1,176 @@
+@use '../../mixins.scss' as m;
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modalContent {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 520px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.modal{
+    &Title{
+        color: var(--color-black);
+        @include m.h3;
+        text-transform: uppercase;
+    }
+}
+
+.closeBtn {
+    background: none;
+    border: none;
+    font-size: 36px;
+    cursor: pointer;
+    color: var(--color-black);
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    input {
+        padding: 15px;
+        border: 1px solid var(--color-black);
+        border-radius: 10px;
+        font-size: 16px;
+        font-family: inherit;
+
+        &:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+        }
+
+        &:disabled {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+        }
+    }
+
+    input.inputError {
+        border-color: #dc3545;
+        box-shadow: 0 0 5px rgba(220, 53, 69, 0.25);
+    }
+}
+
+.checkboxGroup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0 10px 0;
+
+    input[type="checkbox"] {
+        position: relative;
+        appearance: none;
+        border: 2px solid rgba(255, 161, 151, 1);
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        cursor: pointer;
+
+    }
+
+    input[type="checkbox"]:checked {
+        background: var(--gradient);
+    }
+
+    input[type="checkbox"]:checked::after {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 0px;
+        width: 5px;
+        height: 9px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+
+    
+
+    label {
+        cursor: pointer;
+        @include m.p;
+        font-size: 12px;
+        margin: 0;
+        user-select: none;
+        color: var(--color-black);
+        opacity: 0.5;
+    }
+}
+
+.error {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: -3px;
+}
+
+.submitBtn{
+    font-family: "Inter", sans-serif;
+    @include m.p;
+    width: min-content;
+    padding: 12px 20px;
+    background: linear-gradient(var(--bg-color, #fff), var(--bg-color, #fff)) padding-box, var(--gradient) border-box;
+    border: 1px solid transparent;
+    color: var(--color-black);
+    border-radius: 90px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:not(:disabled) {
+        background: var(--gradient);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+    }
+}
+
+@include m.media ('mobile') {
+    
+    .modalContent {
+        padding-top: 80px;
+        width: 100%;
+        border-radius: 0;
+        padding-bottom: 150px;
+    }
+
+   
+}

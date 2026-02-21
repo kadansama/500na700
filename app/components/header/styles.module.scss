@@ -1,0 +1,43 @@
+.header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+
+    &__inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0 15px;
+    }
+
+    &__logo {
+        width: 70px;
+        height: 80px;
+    }
+
+}
+
+@media (max-width: 769px) {
+    .header {
+        &__logo {
+            width: 54px;
+            height: 62px;
+
+            &>img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    }
+}
+
+@media (max-width: 426px) {
+    .header {
+        &__inner {
+            padding-bottom: 10px;
+        }
+
+        &__logo {
+            width: 43px;
+            height: 52px;
+        }
+    }
+}

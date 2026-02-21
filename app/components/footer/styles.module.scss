@@ -1,0 +1,35 @@
+@use '../../mixins.scss' as m;
+.footer{
+    background: var(--gradient);
+    &__inner{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 62px 0;
+        column-gap: 20px;
+    }
+    &__title{
+        @include m.h3;
+        width: 100%;
+        text-align: center;
+        text-transform: uppercase;
+    }
+}
+
+@include m.media ('tablet'){
+    .footer {
+        &__inner {
+            align-items: center;
+            flex-direction: column;
+            row-gap: 30px;
+        }
+    }
+}
+
+@include m.media ('mobile'){
+    .footer {
+        &__title{
+            width: min-content;
+        }
+    }
+}

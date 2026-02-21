@@ -1,0 +1,45 @@
+$breakpoints: (
+    'mobile': 426px,
+    'tablet': 769px,
+    'desktop': 1025px,
+);
+
+@mixin media($breakpoint) {
+    @media (max-width: map-get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+@mixin h1 {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 110%;
+    text-transform: uppercase;
+
+    @include media ('desktop') {
+        font-size: 32px;
+    }
+
+    @include media ('tablet') {
+        font-size: 28px;
+    }
+
+    @include media ('mobile') {
+        font-size: 24px;
+    }
+}
+
+@mixin h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 110%;
+    @include media ('mobile') {
+        font-size: 20px;
+    }
+}
+
+@mixin p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 130%;
+}
